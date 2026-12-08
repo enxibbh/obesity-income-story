@@ -136,7 +136,7 @@ svg text{fill:var(--mute);font:12px Inter,"Noto Sans SC",sans-serif}svg .tk{stro
 <div class="panel" id="pmap"><div class="pt">Adult obesity by state</div><div class="ps" id="s2"></div>
 <div class="ctl"><button id="p2">▶ Play</button><span class="yr" id="y2l">2011</span><input type="range" id="y2" min="2011" max="2025" value="2011" aria-label="Year"></div>
 <div class="fig" id="f2"></div><div class="legend" id="lg2"></div>
-<div class="fig" id="f2b" style="flex:0 0 70px"></div><div class="note">Number of states with obesity ≥35%, by year</div></div>
+<div class="fig" id="f2b" style="flex:0 0 84px;margin-top:18px"></div><div class="note">Number of states with obesity ≥35%, by year</div></div>
 
 <div class="panel" id="phab"><div class="pt" id="t4"></div>
 <div class="ctl" id="hb4"></div><div class="ctl"><span class="yr" id="y4l">2011</span><input type="range" id="y4" min="0" max="14" value="0" aria-label="Year"></div>
@@ -211,7 +211,9 @@ const obCol=v=>OB.find(b=>v<b[0])[1];
 $("lg2").innerHTML=OB.map(b=>`<span><i style="background:${b[1]}"></i>${b[2]}</span>`).join("")+`<span><i style="background:var(--line)"></i>No data</span>`;
 const n35=YRS.map(t=>ST.filter(k=>D.ob[k][t]>=35).length);let y2=2011,t2=null;
 const draw2=fig("f2",(W,H)=>tiles(W,H,k=>D.ob[k][y2],obCol,v=>v.toFixed(1)),k=>`<b>${esc(D.names[k])}</b> · ${y2}<br>Obesity: ${D.ob[k][y2]!=null?D.ob[k][y2]+"%":"no data"}`);
-const draw2b=fig("f2b",(W,H)=>{const bw=W/15,y=sc(0,25,H-16,4);return `<svg>${n35.map((n,i)=>`<rect x="${i*bw+1}" y="${y(n)}" width="${bw-2}" height="${y(0)-y(n)}" fill="${YRS[i]==y2?css("--blue"):css("--line")}"/>${YRS[i]==y2?`<text x="${i*bw+bw/2}" y="${y(n)-3}" text-anchor="middle" style="fill:${css("--blue")};font-weight:600">${n}</text>`:""}`).join("")}<text x="0" y="${H-2}">2011</text><text x="${W}" y="${H-2}" text-anchor="end">2025</text></svg>`});
+/* bar strip: room above the tallest bar for its label; each year has a full-height hover area, so even a zero bar shows its tooltip */
+const draw2b=fig("f2b",(W,H)=>{const bw=W/15,y=sc(0,25,H-16,18);return `<svg>${n35.map((n,i)=>`<g data-t="${i}"><rect x="${i*bw}" y="0" width="${bw}" height="${H-14}" fill="transparent"/><rect x="${i*bw+1}" y="${y(n)}" width="${bw-2}" height="${y(0)-y(n)}" fill="${YRS[i]==y2?css("--blue"):css("--line")}"/></g>${YRS[i]==y2?`<text x="${i*bw+bw/2}" y="${y(n)-4}" text-anchor="middle" style="fill:${css("--blue")};font-weight:600;pointer-events:none">${n}</text>`:""}`).join("")}<text x="0" y="${H-2}">2011</text><text x="${W}" y="${H-2}" text-anchor="end">2025</text></svg>`},
+ i=>{const t=YRS[i];return `<b>${t}</b><br>${n35[i]} states with obesity ≥35%<br>(${ST.filter(k=>D.ob[k][t]!=null).length} states with data)`});
 function set2(v){y2=+v;$("y2").value=y2;$("y2l").textContent=y2;$("s2").textContent=`${y2}: ${n35[y2-2011]} states with obesity ≥35% (${ST.filter(k=>D.ob[k][y2]!=null).length} states with data; gray = no data)`;draw2();draw2b()}
 function stop2(){clearInterval(t2);t2=null;$("p2").textContent="▶ Play"}
 $("y2").oninput=e=>{stop2();set2(e.target.value)};
