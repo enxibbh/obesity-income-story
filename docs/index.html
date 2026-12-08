@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obesity and Income in the U.S., 2011–2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a newspaper graphics desk, calm and exact; the story starts on the first screen.
+   IDEA: a scrollytelling article, text cards on the left, one sticky figure on the right that changes as you read.
+   PICTURE: tile maps of the states (every state the same size), lines that draw themselves, dots that slide.
+   COLOUR and TYPE: white, ink, ultramarine for obesity, orange for low income, blue for high income; Spectral/Noto Serif titles, Inter/Noto Sans body.
+   LAYOUT: steps column 32% + sticky figure; under 860px the figure sticks on top and cards scroll beneath. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e8e8ef);--mute:light-dark(#5d6270,#a0a4b4);--line:light-dark(#e3e5ea,#262a3b);--soft:light-dark(#f3f4f8,#161a2a);--blue:light-dark(#1d2bd8,#8c96ff);--org:light-dark(#c8501c,#f08a55);--hb:light-dark(#1f5fae,#7fa8e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Noto Sans SC","PingFang SC",sans-serif;overflow-x:clip}
+h2,h3{font-family:Spectral,"Noto Serif SC","Songti SC",serif;font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+.scrolly{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto;padding:0 max(3vw,16px)}
+.steps{flex:0 0 32%;max-width:420px;position:relative;z-index:2}
+.figure{flex:1;position:sticky;top:0;height:100vh;padding:3vh 0 3vh 40px}
+.figwrap{position:relative;width:100%;height:100%}
+.step{min-height:120vh;display:flex;align-items:center}
+.step:first-child{min-height:100vh;align-items:flex-start;padding-top:22vh}
+.step:last-child{margin-bottom:30vh}
+.card{background:color-mix(in srgb,var(--bg) 94%,transparent);transition:opacity .4s}
+.step:not(.active) .card{opacity:.28}
+.lab{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:10px}
+.card h2{font-size:clamp(22px,2.2vw,28px);margin-bottom:12px}
+.step:first-child h2{font-size:clamp(28px,3.2vw,40px)}
+.card p{margin:0 0 12px;font-size:16.5px}
+.hint{display:block;font-size:13.5px;color:var(--mute)}
+.g{color:var(--mute);font-weight:600}.o{color:var(--org);font-weight:600}.b{color:var(--hb);font-weight:600}
+.panel{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .6s}
+.panel.on{opacity:1;pointer-events:auto}
+.pt{font:600 19px/1.3 Spectral,"Noto Serif SC",serif;margin:0 0 2px}.ps{font-size:13.5px;color:var(--mute);margin:0 0 6px;min-height:20px}
+.fig{position:relative;flex:1;min-height:0}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:4px 0}
+button{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--blue);height:38px}
+.yr{font:600 26px Spectral,serif;min-width:60px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:4px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.grad{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;margin:2px 0}#gbar{display:inline-block;width:min(220px,30vw);height:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0}.cards div{background:var(--soft);padding:6px 10px;border-radius:6px}.cards b{font:600 22px Spectral,serif;display:block;line-height:1.2}.cards span{font-size:12px;color:var(--mute)}
+.why{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px 24px;flex:1;min-height:0}.why>div{display:flex;flex-direction:column;transition:opacity .5s}.why>div.dim{opacity:.25}.why h3{font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mute);font-weight:600}
+.v-no{color:var(--mute);font-weight:600}.v-maybe{color:var(--org);font-weight:600}
+.callout{border-left:3px solid var(--blue);padding:4px 0 4px 16px;margin:16px 0;font:600 18px/1.6 Spectral,"Noto Serif SC",serif}
+.tip{position:fixed;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px #0002;border-radius:6px;padding:7px 10px;font-size:13px;line-height:1.5;display:none;z-index:9}
+footer{max-width:760px;margin:0 auto;padding:6vh max(4vw,16px) 12vh}footer h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}footer p{font-size:17px}
+.note{font-size:13px;color:var(--mute)}
+svg text{fill:var(--mute);font:12px Inter,"Noto Sans SC",sans-serif}svg .tk{stroke:var(--line)}
+.enter .pop{animation:pop .5s both;animation-delay:calc(var(--i)*18ms)}@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.enter .fi{animation:fi .5s both;animation-delay:calc(var(--i)*70ms)}@keyframes fi{from{opacity:0}}
+.enter .sl{animation:sl 1.3s .2s both cubic-bezier(.3,.7,.3,1)}@keyframes sl{from{transform:translateX(var(--dx))}}
+.pop{transform-box:fill-box;transform-origin:center}
+@media(max-width:860px){.scrolly{flex-direction:column}.figure{order:-1;flex:none;position:sticky;top:0;height:66vh;width:100%;padding:8px 0;background:var(--bg);z-index:1}.steps{max-width:none;width:100%;flex:none}.step,.step:first-child{min-height:90vh;align-items:flex-end;padding:0 0 4vh}.card{padding:14px;border:1px solid var(--line);border-radius:8px}.card p{font-size:15px}.step:first-child h2{font-size:26px}.cards b{font-size:18px}.why h3{font-size:14px}.figure{height:72vh}#pgap .ps,#pgap .grad .note,#pmap .note{display:none}#pgap .pt{font-size:16px}.yr{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<section class="scrolly">
+<div class="steps">
+<div class="step" data-p="nat"><div class="card"><div class="lab">1 · The nation</div>
+<h2>In 15 years, adult obesity in the U.S. rose by 6 percentage points</h2>
+<p>In 2011, 27.4% of American adults had obesity. By 2025 it was 33.5%, a rise of about 0.44 points a year.</p>
+<p>Over the same period, the share who were overweight but not obese barely moved (35.8% → 34.7%). So the extra obesity came mostly from people who used to be at a healthy weight: the share who were neither overweight nor obese fell from 36.8% to 31.8%. The rise has slowed since 2021.</p>
+<span class="hint">Scroll down to go from the nation to the states, then to income.</span></div></div>
+
+<div class="step" data-p="map" data-y="2011"><div class="card"><div class="lab">2 · The states</div>
+<h2>In 2011, no state had an obesity rate of 35%</h2>
+<p>Here is the national figure split into the 50 states and DC. In 2011 the highest rate was in MS (34.9%) and the lowest in CO (20.7%). Every state was below 35%.</p>
+<span class="hint">Each square is one state. The color bins stay the same every year.</span></div></div>
+<div class="step" data-p="map" data-y="2023"><div class="card"><div class="lab">2 · The states</div>
+<h2>By 2023, at least 23 states had crossed 35%</h2>
+<p>The first state crossed 35% in 2013, and the number kept growing: 23 states in 2023 (of 49 with data; KY and PA are missing) and 21 in 2025 (of 48; CA, MS and NV are missing). States without data are not counted, so both numbers are minimums. In 2025 the highest rate was in AL (39.7%) and the lowest in DC (24.2%) and CO (25.7%). The South and the Midwest stay the darkest throughout.</p>
+<span class="hint">Drag the slider or press Play to watch the map darken year by year.</span></div></div>
+
+<div class="step" data-p="hab" data-h="inact" data-y="2011"><div class="card"><div class="lab">3 · Habits</div>
+<h2>States where more people skip exercise have more obesity</h2>
+<p>Compare the states in 2011: the higher the share of adults who get no exercise in their free time, the higher the obesity rate (r = 0.78). HI, CO and UT sit at the lower left; MS, WV and LA at the upper right.</p>
+<p>This holds every year. Drag the timeline: from 2011 to 2025, r stays between 0.66 and 0.82.</p>
+<span class="hint">Drag the timeline to see any year. Use the buttons to switch between exercise, fruit and vegetables.</span></div></div>
+<div class="step" data-p="hab" data-h="inact" data-y="2025"><div class="card"><div class="lab">3 · Habits</div>
+<h2>But the whole cloud of dots moves up, and to the left</h2>
+<p>By 2025, the median state's share of inactive adults fell from 26.2% to 21.7%, so the dots moved <b>left</b>: people became more active. Yet the median obesity rate rose from 27.8% to 33.6%, so the dots moved <b>up</b>.</p>
+<p>The fitted line moved up too (the dashed line is 2011). For a state where 22% of adults are inactive, the expected obesity rate was about 25.5% in 2011 and about 33.9% in 2025. Exercise explains which states are heavier, but not why every state is getting heavier.</p></div></div>
+<div class="step" data-p="hab" data-h="fruit" data-y="2025"><div class="card"><div class="lab">3 · Habits</div>
+<h2>The fruit link is just as steady; vegetables are weaker</h2>
+<p>States that eat less fruit have more obesity: in every survey year from 2017 to 2025, r is between 0.70 and 0.77. Unlike exercise, the fruit dots move to the <b>upper right</b>. The median state's share eating fruit less than once a day rose from 36.6% to 43.0% while obesity rose, and the fitted line barely changed. This only shows that the two changed together, not that one caused the other.</p>
+<p>Vegetables have only a weak link with obesity: r is between 0.26 and 0.30 every year.</p>
+<span class="hint">Switch to “Vegetables vs obesity” to see how scattered the dots are.</span></div></div>
+
+<div class="step" data-p="inc"><div class="card"><div class="lab">4 · Income</div>
+<h2>Low-income adults have always had more obesity, but the gap shrank from about 10 points to 2.8</h2>
+<p>From 2011 to 2017, adults with household incomes <span class="o">under $15k</span> had obesity rates about 10 points higher than those earning <span class="b">$75k or more</span>. By 2025 the gap was only 2.8.</p>
+<p>The gap did not shrink because low-income adults got slimmer: their rate also rose, from 32.3% to 37.4% (+5.1). The change was in the high-income group: 22.8% → 34.6%, up 11.8 points.</p>
+<p>Part of this comes from a change in how income was grouped in 2021, explained at the end of step 6.</p></div></div>
+
+<div class="step" data-p="gap" data-y="2011"><div class="card"><div class="lab">5 · The income gap by state</div>
+<h2>In 2011, the low-income group had more obesity in every state</h2>
+<p>This is the same gap (<span class="o">&lt;$15k</span> minus <span class="b">≥$75k</span>), state by state. In 2011 it was positive in all 51 states, with a median of 8.6 points. In Michigan, for example, the low-income group was 8.8 points higher.</p>
+<span class="hint">Click any state to see obesity rates and 95% confidence intervals for its six income groups below.</span></div></div>
+<div class="step" data-p="gap" data-y="2025"><div class="card"><div class="lab">5 · The income gap by state</div>
+<h2>By 2025, the high-income group had more obesity in 13 states</h2>
+<p>After 2017 the map turns bluer. In 2024, the high-income group had more obesity in 16 states (of 50 with data), and in 2025 in 13 (of 48). The median state gap fell to about 3.5. Michigan's gap shrank from 8.8 to 1.6.</p>
+<span class="hint">Drag the slider to see any year.</span></div></div>
+
+<div class="step" data-p="why" data-h="Q036,Q047"><div class="card"><div class="lab">6 · Why</div>
+<h2>Why did the gap shrink? Start with exercise: it doesn't fit</h2>
+<p>The gap shrank mostly after 2017 (10.2 → 2.8), a period that also has diet data. If a habit explains the shrinking gap, the gap in that habit should shrink too.</p>
+<p>Exercise does the opposite. Inactivity in the <span class="b">high-income group</span> barely changed (16.3% → 17.1%), while the <span class="o">low-income group</span> became less active (38.0% → 41.0%). The gap widened from 21.7 to 23.9.</p></div></div>
+<div class="step" data-p="why" data-h="Q018,Q019"><div class="card"><div class="lab">6 · Why</div>
+<h2>Then diet: it moves the same way</h2>
+<p>In the <span class="b">high-income group</span>, the share eating fruit less than once a day rose from 31.5% to 43.2% (+11.7), and for vegetables from 11.9% to 20.1% (+8.2). That is about 3 times and 2 times the rise in the low-income group (+3.6 and +3.8). The fruit gap shrank from 12.2 to 4.1, much like the obesity gap.</p>
+<p>This happened in almost every state. In the high-income group, low fruit intake rose in 48 of 48 states and low vegetable intake in 47 of 48, while inactivity rose in only 21 of 48.</p>
+<p>This only shows that the two changed together, not that one caused the other.</p></div></div>
+
+<div class="step" data-p="comp" data-h="share"><div class="card"><div class="lab">6 · Why</div>
+<h2>One more reason: in 2021, the “≥$75k” group changed</h2>
+<p>In 2020, the <span class="b">≥$75k</span> group made up 31.6% of respondents. In 2021 it suddenly fell to 11.6%. In the same year, the share whose <span class="g">income was not reported</span> jumped from 16.1% to 38.5%. This happened in every state.</p>
+<p>The reason: in 2021 the survey changed its income question. The top bracket used to be “$75,000 or more”; the new version added higher brackets at $100k, $150k and $200k.</p>
+<p>The data suggest that people earning over $100k were counted as “not reported”, leaving only people earning $75–100k in the “≥$75k” group. The evidence: from 2021 on, the “not reported” group has the lowest obesity rate of any group (29.7% in 2025), and it exercises about as much as the ≥$75k group. It looks as if the richest people were moved into it.</p></div></div>
+<div class="step" data-p="comp" data-h="ob"><div class="card"><div class="lab">6 · Why</div>
+<h2>Counted the same way over time, the gap is still there, just smaller</h2>
+<p>With the richest people moved out, obesity in the <span class="b">≥$75k</span> group rose 4.7 points in 2021 alone, while the other groups rose only about 1–2 points. The national gap fell from 8.9 to 5.0 in one year.</p>
+<p>If we combine “≥$75k” and “not reported” (dashed line), we count the same people before and after 2021. Counted this way, the gap fell from 9.4 in 2011 to 6.6 in 2025. The official numbers show the gap shrinking by 6.7 points; more than half of that comes from the regrouping, and the real decline is about 2.8 points.</p>
+<p>Counting habits the same way (2017 → 2025): the fruit gap still shrinks (10.6 → 6.4), the vegetable gap barely changes (15.7 → 15.1), and the exercise gap still widens (16.9 → 23.7). So only fruit moves the same way as obesity, and again this only shows that the two changed together, not that one caused the other.</p></div></div>
+</div>
+
+<div class="figure"><div class="figwrap">
+<div class="panel" id="pnat"><div class="pt">Adult obesity and overweight, nationwide</div><div class="ps">U.S. adults, %</div><div class="fig" id="f1"></div></div>
+
+<div class="panel" id="pmap"><div class="pt">Adult obesity by state</div><div class="ps" id="s2"></div>
+<div class="ctl"><button id="p2">▶ Play</button><span class="yr" id="y2l">2011</span><input type="range" id="y2" min="2011" max="2025" value="2011" aria-label="Year"></div>
+<div class="fig" id="f2"></div><div class="legend" id="lg2"></div>
+<div class="fig" id="f2b" style="flex:0 0 70px"></div><div class="note">Number of states with obesity ≥35%, by year</div></div>
+
+<div class="panel" id="phab"><div class="pt" id="t4"></div>
+<div class="ctl" id="hb4"></div><div class="ctl"><span class="yr" id="y4l">2011</span><input type="range" id="y4" min="0" max="14" value="0" aria-label="Year"></div>
+<div class="cards"><div><b id="c4r"></b><span id="c4rl">Correlation r</span></div><div><b id="c4a"></b><span id="c4al"></span></div><div><b id="c4b"></b><span id="c4bl"></span></div></div>
+<div class="fig" id="f4"></div><div class="legend" id="lg4"></div></div>
+
+<div class="panel" id="pinc"><div class="pt">Adult obesity by household income</div><div class="ps">U.S. adults, %</div><div class="legend" id="lg5"></div><div class="fig" id="f5"></div></div>
+
+<div class="panel" id="pgap"><div class="pt">How much higher is obesity among low-income adults? (&lt;$15k minus ≥$75k)</div><div class="ps" id="m5s"></div>
+<div class="grad"><span>High income higher</span><i id="gbar"></i><span>Low income higher</span><span class="note">(−15 to +15 points)</span><span><i style="display:inline-block;width:12px;height:12px;background:var(--line);vertical-align:-1px;margin-right:4px"></i>No data</span></div>
+<div class="ctl"><span class="yr" id="y5l">2011</span><input type="range" id="y5" min="2011" max="2025" value="2011" aria-label="Year"></div>
+<div class="fig" id="f5b" style="flex:1.35"></div>
+<div class="pt" style="font-size:16px;margin-top:6px" id="d5t"></div>
+<div class="fig" id="f5c"></div></div>
+
+<div class="panel" id="pcomp"><div class="pt">In 2021, the income groups changed</div><div class="ps">U.S. respondents, national, %; the vertical line marks the 2021 change to the income question</div>
+<div class="why" id="f7" style="grid-template-columns:1fr;grid-template-rows:1fr 1.3fr"><div id="w7a"><h3>Share of respondents in each group</h3><div class="legend" id="lg7a"></div><div class="fig" id="f7a"></div></div><div id="w7b"><h3>Obesity rate</h3><div class="legend" id="lg7"></div><div class="fig" id="f7b"></div></div></div></div>
+
+<div class="panel" id="pwhy"><div class="pt">Six income groups, year by year</div><div class="legend" id="lg6"></div><div class="why" id="f6"></div></div>
+</div></div>
+</section>
+
+<footer>
+<h2>The gap shrank, but this is not a success story</h2>
+<p>Fifteen years ago, obesity in the U.S. was closely tied to income: the lower a household's income, the more likely its adults were to have obesity. Today that link is much weaker, but it has not disappeared. The official numbers put the low-income group only 2.8 points above the high-income group, but more than half of that narrowing comes from the 2021 change in how income was grouped. Counted the same way over time, the low-income group is still 6.6 points higher (9.4 in 2011).</p>
+<p>Nor is this a success story. The gap narrowed not because low-income adults got slimmer, but because every income group gained weight, and the high-income group gained fastest. The poorest are no longer the group with the most obesity, because everyone else has caught up. Income still matters for health: low-income adults are still far less active, and far less likely to eat vegetables every day, than high-income adults.</p>
+<p class="note">Data: CDC, Nutrition, Physical Activity, and Obesity — Behavioral Risk Factor Surveillance System (export.csv), 2011–2025. The data are self-reported, and state-level correlations do not apply directly to individuals. Missing values are not filled in: they show as gray on the maps, and counts, medians and correlations use only the states with data that year, with the number of states noted. All numbers are generated from the raw data by viz/report_data.py.</p>
+</footer>
+<div class="tip" id="tip"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+const YRS=Array.from({length:15},(_,i)=>2011+i),ST=Object.keys(D.names),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tip=$("tip");
+function showTip(e,h){tip.innerHTML=h;tip.style.display="block";let x=e.clientX+14;if(x+tip.offsetWidth>innerWidth-8)x=e.clientX-tip.offsetWidth-14;tip.style.left=x+"px";tip.style.top=(e.clientY+14)+"px"}
+document.addEventListener("pointermove",e=>{if(!e.target.closest("[data-t]"))tip.style.display="none"});
+function bindTips(el,f){el.querySelectorAll("[data-t]").forEach(n=>n.addEventListener("pointermove",e=>showTip(e,f(n.dataset.t))))}
+const sc=(d0,d1,r0,r1)=>v=>r0+(v-d0)/(d1-d0)*(r1-r0);
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const f1d=v=>(Math.round(v*10)/10).toFixed(1);
+/* fig(id, draw, tips): draw at real pixel size, redraw on resize, rebind tooltips */
+const FIG={};
+function fig(id,draw,tips){const el=$(id);const run=()=>{if(!el.clientWidth||!el.clientHeight)return;el.innerHTML=draw(el.clientWidth,el.clientHeight);if(tips)bindTips(el,tips)};new ResizeObserver(run).observe(el);FIG[id]=run;return run}
+/* entrance: lines draw themselves, marks pop in; only when a panel is entered from scrolling */
+function enter(pid){const p=$(pid);if(RM)return;p.classList.remove("enter");void p.offsetWidth;p.classList.add("enter");
+ p.querySelectorAll(".dr").forEach(l=>{const L=l.getTotalLength();l.style.transition="none";l.style.strokeDasharray=L;l.style.strokeDashoffset=L;l.getBoundingClientRect();l.style.transition="stroke-dashoffset 1.6s ease";l.style.strokeDashoffset=0});
+ clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove("enter"),2600)}
+function axisY(y,ticks,x0,x1,fmt=v=>v){return ticks.map(t=>`<line class="tk" x1="${x0}" x2="${x1}" y1="${y(t)}" y2="${y(t)}"/><text x="${x0-6}" y="${y(t)+4}" text-anchor="end">${fmt(t)}</text>`).join("")}
+function stats(pts){const n=pts.length,mx=pts.reduce((a,p)=>a+p.x,0)/n,my=pts.reduce((a,p)=>a+p.y,0)/n;let sxy=0,sxx=0,syy=0;pts.forEach(p=>{sxy+=(p.x-mx)*(p.y-my);sxx+=(p.x-mx)**2;syy+=(p.y-my)**2});return{r:sxy/Math.sqrt(sxx*syy),b:sxy/sxx,a:my-sxy/sxx*mx,n}}
+
+/* 1 national */
+fig("f1",(W,H)=>{const m={l:40,r:110,t:14,b:28},x=sc(2011,2025,m.l,W-m.r),y=sc(20,40,H-m.b,m.t);
+ const line=(k,col,lab)=>{const p=YRS.filter(t=>D.us[k][t]!=null).map(t=>[x(t),y(D.us[k][t])]);const last=p[p.length-1];
+  return `<polyline class="dr" points="${p.join(" ")}" fill="none" stroke="${col}" stroke-width="3"/>`+p.map((q,i)=>`<circle class="fi" style="--i:${i}" cx="${q[0]}" cy="${q[1]}" r="4" fill="${col}" data-t="${k}|${YRS[i]}"/>`).join("")+`<text x="${last[0]+8}" y="${last[1]+4}" style="fill:${col};font-weight:600">${lab} ${D.us[k][2025]}%</text>`};
+ return `<svg>${axisY(y,[20,25,30,35,40],m.l,W-m.r,v=>v+"%")}${YRS.filter(t=>W>620||(W>420?t%2:(t-2011)%4==0)).map(t=>`<text x="${x(t)}" y="${H-8}" text-anchor="middle">${t}</text>`).join("")}
+ ${line("Q037",css("--mute"),"Overweight")}${line("Q036",css("--blue"),"Obesity")}<text x="${x(2011)}" y="${y(D.us.Q036[2011])+22}" style="fill:${css("--blue")};font-weight:600">27.4%</text></svg>`},
+ t=>{const[k,yy]=t.split("|");return `<b>${yy}</b><br>${k=="Q036"?"Obesity":"Overweight"}: ${D.us[k][yy]}%`});
+
+/* tile map (shared by both maps) */
+const GRID={AK:[0,0],ME:[11,0],VT:[10,1],NH:[11,1],WA:[1,2],ID:[2,2],MT:[3,2],ND:[4,2],MN:[5,2],IL:[6,2],WI:[7,2],MI:[8,2],NY:[9,2],RI:[10,2],MA:[11,2],OR:[1,3],NV:[2,3],WY:[3,3],SD:[4,3],IA:[5,3],IN:[6,3],OH:[7,3],PA:[8,3],NJ:[9,3],CT:[10,3],CA:[1,4],UT:[2,4],CO:[3,4],NE:[4,4],MO:[5,4],KY:[6,4],WV:[7,4],VA:[8,4],MD:[9,4],DE:[10,4],AZ:[2,5],NM:[3,5],KS:[4,5],AR:[5,5],TN:[6,5],NC:[7,5],SC:[8,5],DC:[9,5],OK:[4,6],LA:[5,6],MS:[6,6],AL:[7,6],GA:[8,6],HI:[0,7],TX:[4,7],FL:[9,7]};
+const isDark=c=>{const m=c.match(/\d+/g);if(c[0]=="#"){const n=parseInt(c.slice(1),16);return((n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114)<150}return m&&(m[0]*.299+m[1]*.587+m[2]*.114)<150};
+function tiles(W,H,val,col,fmt,sel){const s=Math.min((W-2)/12,(H-2)/8),g=Math.max(2,s*.06),ox=(W-s*12)/2;
+ return `<svg>${ST.map(k=>{const[c,r]=GRID[k],v=val(k),fill=v==null?css("--line"):col(v),tc=v!=null&&isDark(fill)?"#fff":"#14110f",on=k==sel;
+  return `<g data-t="${k}" style="cursor:pointer"><rect class="pop" style="--i:${c+r*2}" x="${ox+c*s+g/2}" y="${r*s+g/2}" width="${s-g}" height="${s-g}" rx="3" fill="${fill}" ${on?`stroke="${css("--ink")}" stroke-width="3"`:""}/><text x="${ox+c*s+s/2}" y="${r*s+s/2-(s>40?2:-4)}" text-anchor="middle" style="fill:${tc};font-weight:600;font-size:${Math.max(9,s*.24)}px;pointer-events:none">${k}</text>${s>40&&v!=null?`<text x="${ox+c*s+s/2}" y="${r*s+s/2+s*.25}" text-anchor="middle" style="fill:${tc};font-size:${s*.2}px;pointer-events:none">${fmt(v)}</text>`:""}</g>`}).join("")}</svg>`}
+
+/* 2 obesity tile map: slider + play */
+const OB=[[25,"#dfe3ff","<25%"],[30,"#a9b3ff","25–30%"],[35,"#6b78f0","30–35%"],[40,"#2f3cc9","35–40%"],[99,"#141c7a","≥40%"]];
+const obCol=v=>OB.find(b=>v<b[0])[1];
+$("lg2").innerHTML=OB.map(b=>`<span><i style="background:${b[1]}"></i>${b[2]}</span>`).join("")+`<span><i style="background:var(--line)"></i>No data</span>`;
+const n35=YRS.map(t=>ST.filter(k=>D.ob[k][t]>=35).length);let y2=2011,t2=null;
+const draw2=fig("f2",(W,H)=>tiles(W,H,k=>D.ob[k][y2],obCol,v=>v.toFixed(1)),k=>`<b>${esc(D.names[k])}</b> · ${y2}<br>Obesity: ${D.ob[k][y2]!=null?D.ob[k][y2]+"%":"no data"}`);
+const draw2b=fig("f2b",(W,H)=>{const bw=W/15,y=sc(0,25,H-16,4);return `<svg>${n35.map((n,i)=>`<rect x="${i*bw+1}" y="${y(n)}" width="${bw-2}" height="${y(0)-y(n)}" fill="${YRS[i]==y2?css("--blue"):css("--line")}"/>${YRS[i]==y2?`<text x="${i*bw+bw/2}" y="${y(n)-3}" text-anchor="middle" style="fill:${css("--blue")};font-weight:600">${n}</text>`:""}`).join("")}<text x="0" y="${H-2}">2011</text><text x="${W}" y="${H-2}" text-anchor="end">2025</text></svg>`});
+function set2(v){y2=+v;$("y2").value=y2;$("y2l").textContent=y2;$("s2").textContent=`${y2}: ${n35[y2-2011]} states with obesity ≥35% (${ST.filter(k=>D.ob[k][y2]!=null).length} states with data; gray = no data)`;draw2();draw2b()}
+function stop2(){clearInterval(t2);t2=null;$("p2").textContent="▶ Play"}
+$("y2").oninput=e=>{stop2();set2(e.target.value)};
+$("p2").onclick=()=>{if(t2)return stop2();if(y2>=2025)set2(2011);$("p2").textContent="❚❚ Pause";t2=setInterval(()=>{if(y2>=2025)return stop2();set2(y2+1)},800)};
+
+/* 4 habit scatter */
+const RG={Northeast:"CT ME MA NH RI VT NJ NY PA",Midwest:"IL IN MI OH WI IA KS MN MO NE ND SD",South:"DE FL GA MD NC SC VA DC WV AL KY MS TN AR LA OK TX",West:"AZ CO ID MT NV NM UT WY AK CA HI OR WA"};
+const RC={Northeast:"#0072B2",Midwest:"#009E73",South:"#D55E00",West:"#CC79A7"},REG={};Object.entries(RG).forEach(([r,s])=>s.split(" ").forEach(k=>REG[k]=r));
+$("lg4").innerHTML=Object.entries(RC).map(([r,c])=>`<span><i style="background:${c};border-radius:50%"></i>${r}</span>`).join("")+`<span>Solid line: linear fit for this year</span><span>Dashed line: fit for the first year</span>`;
+const HB={inact:{b:"Exercise",x:"Adults with no leisure-time physical activity",s:"Inactive",t:"Physical inactivity",y0:2011},fruit:{b:"Fruit",x:"Adults eating fruit less than once a day",s:"Fruit <1×/day",t:"Low fruit intake",y0:2017},veg:{b:"Vegetables",x:"Adults eating vegetables less than once a day",s:"Vegetables <1×/day",t:"Low vegetable intake",y0:2017}};
+let h4="inact",y4=2011;
+$("hb4").innerHTML=Object.entries(HB).map(([k,o])=>`<button data-h="${k}">${o.b} vs obesity</button>`).join("");
+/* years each habit was surveyed: inactivity every year, fruit and vegetables 2017/2019/2021/2025 */
+const yrs4=h=>YRS.filter(t=>ST.some(k=>D[h][k][t]!=null&&D.ob[k][t]!=null));
+const snap4=()=>{const Y=yrs4(h4);if(!Y.includes(y4))y4=Y.reduce((a,b)=>Math.abs(b-y4)<Math.abs(a-y4)?b:a)};
+const ptsY=(h,t)=>ST.map(k=>D[h][k][t]!=null&&D.ob[k][t]!=null?{k,x:D[h][k][t],y:D.ob[k][t]}:null).filter(Boolean);
+const pts4=()=>ptsY(h4,y4);
+const draw4=fig("f4",(W,H)=>{const P=pts4(),s=stats(P),Y=yrs4(h4),f=Y[0],s0=stats(ptsY(h4,f)),m={l:48,r:14,t:10,b:42};
+ /* axes fixed across all years of this habit, so the dots visibly move when the year changes */
+ const all=Y.flatMap(t=>ptsY(h4,t)),xs=all.map(p=>p.x),ys=all.map(p=>p.y),pad=(a,b)=>[a-(b-a)*.04,b+(b-a)*.04];
+ const[x0,x1]=pad(Math.min(...xs),Math.max(...xs)),[y0,y1]=pad(Math.min(...ys),Math.max(...ys));
+ const x=sc(x0,x1,m.l,W-m.r),y=sc(y0,y1,H-m.b,m.t),tk=(a,b)=>{const st=(b-a)>12?5:(b-a)>5?2:1,o=[];for(let t=Math.ceil(a/st)*st;t<=b;t+=st)o.push(t);return o};
+ const o=HB[h4],ink=css("--ink");
+ return `<svg>${axisY(y,tk(y0,y1),m.l,W-m.r)}${tk(x0,x1).map(t=>`<text x="${x(t)}" y="${H-m.b+16}" text-anchor="middle">${t}</text>`).join("")}
+ ${y4!=f?`<line x1="${x(x0)}" x2="${x(x1)}" y1="${y(s0.a+s0.b*x0)}" y2="${y(s0.a+s0.b*x1)}" stroke="${css("--mute")}" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${x(x1)-4}" y="${Math.max(m.t+12,Math.min(H-m.b-6,y(s0.a+s0.b*x1)+16))}" text-anchor="end">${f} fit</text>`:""}
+ <line class="dr" x1="${x(x0)}" x2="${x(x1)}" y1="${y(s.a+s.b*x0)}" y2="${y(s.a+s.b*x1)}" stroke="${ink}" stroke-width="2" opacity=".6"/>
+ ${P.map((p,i)=>`<g data-t="${p.k}"><circle class="pop" style="--i:${i%20}" cx="${x(p.x)}" cy="${y(p.y)}" r="6.5" fill="${RC[REG[p.k]]}" fill-opacity=".85" stroke="${css("--bg")}"/>${W>560?`<text x="${x(p.x)}" y="${y(p.y)-9}" text-anchor="middle" style="font-size:9.5px">${p.k}</text>`:""}</g>`).join("")}
+ <text x="${(W+m.l)/2}" y="${H-6}" text-anchor="middle" style="fill:${ink}">${o.x} (%) · ${y4}</text>
+ <text transform="translate(12,${(H-m.b)/2})rotate(-90)" text-anchor="middle" style="fill:${ink}">Obesity rate (%)</text></svg>`},
+ k=>{const p=pts4().find(z=>z.k==k),o=HB[h4];return `<b>${esc(D.names[k])}</b> · ${y4}<br>${o.s}: ${p.x}%<br>Obesity: ${p.y}%`});
+function upd4(anim){snap4();const Y=yrs4(h4),sl=$("y4");document.querySelectorAll("#hb4 button").forEach(b=>b.classList.toggle("on",b.dataset.h==h4));
+ sl.max=Y.length-1;sl.value=Y.indexOf(y4);$("y4l").textContent=y4;
+ const P=pts4(),s=stats(P),o=HB[h4];$("t4").textContent=`States: ${o.t} vs obesity (${y4})`;
+ draw4();if(anim)enter("phab");$("c4r").textContent=s.r.toFixed(2);$("c4rl").textContent=`Correlation r (${P.length} states with data)`;
+ $("c4a").textContent=med(P.map(p=>p.x)).toFixed(1)+"%";$("c4al").textContent="Median state: "+o.s;$("c4b").textContent=med(P.map(p=>p.y)).toFixed(1)+"%";$("c4bl").textContent="Median state: obesity"}
+$("hb4").onclick=e=>{const b=e.target.closest("button");if(b){h4=b.dataset.h;upd4(true)}};
+$("y4").oninput=e=>{y4=yrs4(h4)[+e.target.value];upd4(false)};
+
+/* 5 income lines */
+const BR=["Less than $15,000","$15,000 - $24,999","$25,000 - $34,999","$35,000 - $49,999","$50,000 - $74,999","$75,000 or greater"],BL=["<$15k","$15–25k","$25–35k","$35–50k","$50–75k","≥$75k"];
+const BLONG=["<$15,000","$15,000–$24,999","$25,000–$34,999","$35,000–$49,999","$50,000–$74,999","≥$75,000"];
+const bcol=i=>i==0?css("--org"):i==5?css("--hb"):css("--line");
+$("lg5").innerHTML=BL.map((l,i)=>`<span><i style="background:${bcol(i)}"></i>${l}</span>`).join("");
+fig("f5",(W,H)=>{const m={l:40,r:84,t:12,b:28},x=sc(2011,2025,m.l,W-m.r),y=sc(20,42,H-m.b,m.t),S=D.usInc.Q036;
+ return `<svg>${axisY(y,[20,25,30,35,40],m.l,W-m.r,v=>v+"%")}${YRS.filter(t=>W>620||(W>420?t%2:(t-2011)%4==0)).map(t=>`<text x="${x(t)}" y="${H-8}" text-anchor="middle">${t}</text>`).join("")}
+ ${[1,2,3,4,0,5].map(i=>{const s=S[BR[i]],p=YRS.map(t=>[x(t),y(s[t])]);return `<polyline class="dr" points="${p.join(" ")}" fill="none" stroke="${bcol(i)}" stroke-width="${i%5?2:3.5}"/>`+(i%5?"":p.map((q,j)=>`<circle class="fi" style="--i:${j}" cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${bcol(i)}" data-t="${i}|${YRS[j]}"/>`).join("")+`<text x="${x(2025)+6}" y="${y(s[2025])+(i?12:-4)}" style="fill:${bcol(i)};font-weight:600">${BL[i]} ${s[2025]}%</text><text x="${x(2011)}" y="${y(s[2011])+(i?20:-10)}" style="fill:${bcol(i)};font-weight:600">${s[2011]}%</text>`)}).join("")}</svg>`},
+ t=>{const[i,yy]=t.split("|"),S=D.usInc.Q036;return `<b>${yy}</b><br>${BLONG[i]}: ${S[BR[i]][yy]}%<br>Gap (&lt;$15k minus ≥$75k): ${f1d(S[BR[0]][yy]-S[BR[5]][yy])}`});
+
+/* 6 income gap tile map + income-group detail (slider only, no autoplay) */
+const G=D.gap.Q036,CB=[47,95,174],CN=[233,230,225],CO=[200,80,28];
+const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")})`;
+const gCol=v=>{const t=Math.max(-1,Math.min(1,v/15));return t<0?mix(CN,CB,-t):mix(CN,CO,t)};
+$("gbar").style.background=`linear-gradient(90deg,${[-15,-10,-5,0,5,10,15].map(gCol).join(",")})`;
+let y5=2011,sel5="MI";
+const draw5=fig("f5b",(W,H)=>tiles(W,H,k=>G[k]?.[y5],gCol,v=>(v>0?"+":"")+v.toFixed(1),sel5),
+ k=>{const v=G[k]?.[y5],r=D.incSt[k]?.[y5];return `<b>${esc(D.names[k])}</b> · ${y5}<br>${v==null?"No data":`&lt;$15k: ${r[0][0]}%<br>≥$75k: ${r[5][0]}%<br>Gap: <b>${v>0?"+":""}${v}</b> points`}<br><span class="note">Click to see all six income groups</span>`});
+$("f5b").addEventListener("click",e=>{const g=e.target.closest("[data-t]");if(g){sel5=g.dataset.t;draw5();draw5c()}});
+const draw5c=fig("f5c",(W,H)=>{const S=D.incSt[sel5]||{},row=S[y5],m={l:W<520?100:130,r:16,t:4,b:34};
+ $("d5t").textContent=`${D.names[sel5]}, ${y5}: obesity by income group (○ estimate, bar = 95% confidence interval)`;
+ const all=Object.values(S).flat().filter(Boolean),lo=Math.floor(Math.min(...all.map(z=>z[1]))/5)*5,hi=Math.ceil(Math.max(...all.map(z=>z[2]))/5)*5;
+ const x=sc(lo,hi,m.l,W-m.r),rh=(H-m.t-m.b)/6,ink=css("--ink"),tk=[];for(let t=lo;t<=hi;t+=5)tk.push(t);
+ return `<svg>${tk.map(t=>`<line class="tk" x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${H-m.b}"/><text x="${x(t)}" y="${H-m.b+14}" text-anchor="middle">${t}</text>`).join("")}
+ <text x="${(m.l+W-m.r)/2}" y="${H-3}" text-anchor="middle" style="fill:${ink}">Adult obesity rate (%)</text>
+ ${BLONG.map((b,i)=>{const yy=m.t+rh*(i+.5),v=row?.[i],c=i==0?css("--org"):i==5?css("--hb"):ink;
+  return `<text x="${m.l-10}" y="${yy+4}" text-anchor="end" style="fill:${ink}">${b}</text>`+(v?`<g data-t="${i}"><line x1="${x(v[1])}" x2="${x(v[2])}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-width="1.8"/><line x1="${x(v[1])}" x2="${x(v[1])}" y1="${yy-5}" y2="${yy+5}" stroke="${c}" stroke-width="1.8"/><line x1="${x(v[2])}" x2="${x(v[2])}" y1="${yy-5}" y2="${yy+5}" stroke="${c}" stroke-width="1.8"/><circle cx="${x(v[0])}" cy="${yy}" r="${Math.min(6,rh*.3)}" fill="${css("--bg")}" stroke="${c}" stroke-width="2.2"/></g>`:`<text x="${m.l+8}" y="${yy+4}">No data</text>`)}).join("")}</svg>`},
+ i=>{const v=D.incSt[sel5][y5][i];return `<b>${BLONG[i]}</b> · ${esc(D.names[sel5])} ${y5}<br>Obesity: <b>${v[0]}%</b><br>95% CI: ${v[1]}–${v[2]}%`});
+function set5(v){y5=+v;$("y5").value=y5;$("y5l").textContent=y5;const vals=ST.map(k=>G[k]?.[y5]).filter(z=>z!=null),md=med(vals);
+ $("m5s").textContent=`${y5}: median state gap ${md>0?"+":""}${f1d(md)} points · low income higher in ${vals.filter(z=>z>0).length} of ${vals.length} states · high income higher in ${vals.filter(z=>z<0).length}`;draw5();draw5c()}
+$("y5").oninput=e=>set5(e.target.value);
+
+/* 7 why: slope small multiples, highlighted by the active step */
+const P6L=()=>{$("lg6").innerHTML=BL.map((l,i)=>`<span><i style="background:${GC6()[i]}"></i>${l}</span>`).join("")+`<span><i style="background:var(--soft);border:1px solid var(--line)"></i>2017–2025 (the period compared in step 6)</span><span>National, %; same vertical scale; fruit and vegetables were surveyed only in 2017, 2019, 2021 and 2025</span>`};
+const P6=[["Q036","Obesity"],["Q047","Inactive"],["Q018","Fruit <1×/day"],["Q019","Vegetables <1×/day"]];
+$("f6").innerHTML=P6.map(([q,l])=>`<div id="w${q}"><h3>${l}</h3><div class="fig" id="f6${q}"></div></div>`).join("");
+/* every surveyed year: obesity and inactivity 2011–2025, fruit and vegetables 2017/2019/2021/2025; the 2017–2025 band is the window step 6 compares.
+   All six income groups: the lowest and highest are thick with value labels, the four middle groups are thin; hover a point for all six that year. */
+const GC6=()=>[css("--org"),"#e3925f","#e9bd97","#a9c0e2","#6f9ad6",css("--hb")];
+P6L();
+P6.forEach(([q])=>fig("f6"+q,(W,H)=>{const m={l:40,r:40,t:22,b:22},x=sc(2011,2025,m.l,W-m.r),y=sc(10,50,H-m.b,m.t),S=D.usInc[q],C=GC6();
+ const lo=S[BR[0]],hi=S[BR[5]],ys=YRS.filter(t=>lo[t]!=null&&hi[t]!=null),f=ys[0],l=ys[ys.length-1];
+ const gap=t=>f1d(lo[t]-hi[t]),head=(f<2017?`${f}: ${gap(f)} · `:"")+`2017: ${gap(2017)} · 2025: ${gap(2025)}`;
+ const ln=i=>{const s=S[BR[i]],c=C[i],ext=i==0||i==5,up=i==0?lo[l]>=hi[l]:hi[l]>lo[l],p=ys.map(t=>[x(t),y(s[t])]);
+  return `<polyline class="dr" points="${p.join(" ")}" fill="none" stroke="${c}" stroke-width="${ext?2.8:1.4}" opacity="${ext?1:.9}"/>`+ys.map((t,j)=>`<circle class="fi" style="--i:${j}" cx="${x(t)}" cy="${y(s[t])}" r="${ext?(t==2017||t==f||t==l?4:3):2.2}" fill="${c}" data-t="${q}|${t}"/>`).join("")
+  +(ext?`<text x="${x(f)-6}" y="${y(s[f])+4}" text-anchor="end" style="fill:${c};font-weight:600">${s[f]}</text><text x="${x(l)+6}" y="${y(s[l])+4}" style="fill:${c};font-weight:600">${s[l]}</text>`
+  +(f<2017?`<text x="${x(2017)}" y="${y(s[2017])+(up?-9:17)}" text-anchor="middle" style="fill:${c};font-weight:600">${s[2017]}</text>`:""):"")};
+ return `<svg><rect x="${x(2017)}" y="${m.t}" width="${x(2025)-x(2017)}" height="${H-m.t-m.b}" fill="${css("--soft")}"/>${[10,30,50].map(t=>`<line class="tk" x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}"/><text x="${m.l-6}" y="${y(t)+4}" text-anchor="end" style="font-size:10px">${t}</text>`).join("")}
+ ${[2011,2017,2021,2025].map(t=>`<text x="${x(t)}" y="${H-4}" text-anchor="middle">${t}</text>`).join("")}${[1,2,3,4,0,5].map(ln).join("")}
+ <text x="${W/2}" y="12" text-anchor="middle" style="fill:${css("--ink")};font-weight:600">Gap ${head}</text></svg>`},
+ t=>{const[q,yy]=t.split("|"),S=D.usInc[q],C=GC6(),a=S[BR[0]][yy],b=S[BR[5]][yy];
+  return `<b>${P6.find(z=>z[0]==q)[1]} · ${yy}</b>`+BLONG.map((g,i)=>`<br><span style="color:${C[i]}">■</span> ${g}: ${S[BR[i]][yy]}%`).join("")+`<br>Gap (&lt;$15k minus ≥$75k): ${f1d(a-b)}`}));
+
+/* 7 the 2021 regrouping: respondent shares, and obesity with ">=$75k + not reported" pooled as a consistent definition */
+const C7=()=>({lo:css("--org"),hi:css("--hb"),nr:css("--mute")});
+$("lg7").innerHTML=(c=>`<span><i style="background:${c.lo}"></i>&lt;$15k</span><span><i style="background:${c.hi}"></i>≥$75k (official group)</span><span><i style="background:${c.nr}"></i>Income not reported</span><span><svg width="30" height="10" style="margin-right:5px;vertical-align:0"><line x1="0" x2="30" y1="5" y2="5" stroke="${c.hi}" stroke-width="2.6" stroke-dasharray="8 6"/></svg>≥$75k + not reported (consistent over time)</span>`)(C7());
+$("lg7a").innerHTML=(c=>`<span><i style="background:${c.hi}"></i>≥$75k</span><span><i style="background:${c.nr}"></i>Income not reported</span>`)(C7());
+const ax7=(x,H,W)=>`<line x1="${x(2020.5)}" x2="${x(2020.5)}" y1="6" y2="${H-22}" stroke="${css("--mute")}" stroke-dasharray="3 3"/>`+YRS.filter(t=>W>560?t%2:(t-2011)%4==0).map(t=>`<text x="${x(t)}" y="${H-6}" text-anchor="middle">${t}</text>`).join("");
+const ln7=(x,y,s,c,k,w,dash,lab,dy)=>{const ys=YRS.filter(t=>s[t]!=null),p=ys.map(t=>[x(t),y(s[t])]);
+ return `<polyline class="${dash?"fi":"dr"}" points="${p.join(" ")}" fill="none" stroke="${c}" stroke-width="${w}"${dash?` stroke-dasharray="8 6" stroke-linecap="butt"`:""}/>`+(dash?"":ys.map((t,j)=>`<circle class="fi" style="--i:${j}" cx="${x(t)}" cy="${y(s[t])}" r="3" fill="${c}" data-t="${k}|${t}"/>`).join(""))
+ +`<text x="${x(2025)+6}" y="${y(s[2025])+4+(dy||0)}" style="fill:${c};font-weight:600">${lab?lab+" ":""}${s[2025]}</text>`};
+fig("f7a",(W,H)=>{const m={l:40,r:56,t:8,b:24},x=sc(2011,2025,m.l,W-m.r),y=sc(0,50,H-m.b,m.t),S=D.comp.share,c=C7();
+ return `<svg>${axisY(y,[0,25,50],m.l,W-m.r,v=>v+"%")}${ax7(x,H,W)}${ln7(x,y,S[BR[5]],c.hi,"s5",2.8,0,"",0)}${ln7(x,y,S["Data not reported"],c.nr,"sn",2.8,0,"",0)}</svg>`},
+ t=>{const[k,yy]=t.split("|"),S=D.comp.share;return `<b>${yy}</b><br>≥$75k: ${S[BR[5]][yy]}%<br>Income not reported: ${S["Data not reported"][yy]}%`});
+fig("f7b",(W,H)=>{const m={l:40,r:56,t:8,b:24},x=sc(2011,2025,m.l,W-m.r),y=sc(20,42,H-m.b,m.t),U=D.usInc.Q036,P=D.comp.pool.Q036,N=D.comp.val.Q036,c=C7();
+ return `<svg>${axisY(y,[20,30,40],m.l,W-m.r,v=>v+"%")}${ax7(x,H,W)}${ln7(x,y,N,c.nr,"n",1.6,0,"",6)}${ln7(x,y,P,c.hi,"p",2.6,1,"",-2)}${ln7(x,y,U[BR[5]],c.hi,"h",2.8,0,"",0)}${ln7(x,y,U[BR[0]],c.lo,"l",2.8,0,"",-4)}</svg>`},
+ t=>{const[k,yy]=t.split("|"),U=D.usInc.Q036,P=D.comp.pool.Q036,N=D.comp.val.Q036,a=U[BR[0]][yy];
+  return `<b>Obesity · ${yy}</b><br>&lt;$15k: ${a}%<br>≥$75k: ${U[BR[5]][yy]}%<br>Income not reported: ${N[yy]}%<br>≥$75k + not reported: ${P[yy]}%<br>Gap (official groups): ${f1d(a-U[BR[5]][yy])}<br>Gap (consistent over time): ${f1d(a-P[yy])}`});
+
+/* SCROLL: the step whose middle is nearest the window's middle drives the figure */
+const steps=[...document.querySelectorAll(".step")];let cur=null,curP=null;
+function activate(st){if(st===cur)return;cur=st;steps.forEach(s=>s.classList.toggle("active",s===st));tip.style.display="none";
+ const p=st.dataset.p,changed=p!==curP;curP=p;document.querySelectorAll(".panel").forEach(el=>el.classList.toggle("on",el.id=="p"+p));
+ if(p!="map")stop2();
+ if(p=="map")set2(st.dataset.y);
+ if(p=="hab"){h4=st.dataset.h;y4=+st.dataset.y}
+ if(p=="hab")upd4(false);
+ if(p=="gap")set5(st.dataset.y);
+ if(p=="comp"){const h=st.dataset.h;$("w7a").classList.toggle("dim",h=="ob");$("w7b").classList.toggle("dim",h=="share")}
+ if(p=="why"){const h=st.dataset.h;P6.forEach(([q])=>$("w"+q).classList.toggle("dim",!!h&&!h.includes(q)))}
+ if(changed||p=="map"||p=="hab"||p=="gap")enter("p"+p)}
+function onScroll(){/* desktop: the card nearest the middle; phone: the card nearest the lower part of the screen, below the sticky figure */const mid=innerWidth<=860?innerHeight*.8:innerHeight/2;let best=steps[0],bd=1e9;steps.forEach(el=>{const r=el.querySelector(".card").getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=el}});activate(best)}
+let tick=false;addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;onScroll()})}},{passive:true});
+addEventListener("resize",onScroll);
+set2(2011);set5(2011);upd4(false);
+requestAnimationFrame(()=>{Object.values(FIG).forEach(f=>f());onScroll()});
+}
+</script>
+</body>
+</html>
